@@ -179,11 +179,14 @@ st.markdown("---")
 st.markdown("## 🎥 IoT Device Simulation - Real-time Monitoring")
 
 with st.expander("📡 Click to watch IoT sensors simulation", expanded=True):
-    try:
-        st.video("iot_simulation.mp4")
-        st.caption("Simulation of sensor readings (Temperature - Humidity - Salinity) sent from the field")
-    except Exception:
-        st.warning("⚠️ Video file 'iot_simulation.mp4' not found.")
+    # إنشاء 3 أعمدة: العمود الأوسط هو اللي هنحط فيه الفيديو لتصغير حجمه ووضعه في المنتصف
+    v_col1, v_col2, v_col3 = st.columns([1, 2, 1])
+    with v_col2:
+        try:
+            st.video("iot_simulation.mp4")
+            st.caption("Simulation of sensor readings (Temperature - Humidity - Salinity) sent from the field")
+        except Exception:
+            st.warning("⚠️ Video file 'iot_simulation.mp4' not found.")
 
 # ============================================
 # 5. Load Egyptian Research Data
@@ -776,26 +779,29 @@ def find_and_load_image(keyword):
 
 with tab_ndvi:
     ndvi_img = find_and_load_image('ndvi')
-
     if ndvi_img is not None:
-        st.image(
-            ndvi_img,
-            caption='Figure 1: Vegetation Cover (NDVI) Mapping - Concentrated stress observed in high salinity zones.',
-            use_container_width=True
-        )
+        # تقسيم المساحة لتصغير الصورة وجعلها في المنتصف
+        img_col1, img_col2, img_col3 = st.columns([1, 3, 1])
+        with img_col2:
+            st.image(
+                ndvi_img,
+                caption='Figure 1: Vegetation Cover (NDVI) Mapping - Concentrated stress observed in high salinity zones.',
+                use_container_width=True  # تاخد عرض العمود الأوسط فقط بدل عرض الشاشة كاملة
+            )
         st.info("📊 **NDVI Impact Key Insight:** Affected + Low + Sparse vegetation covers around **244.2 feddans** (~50% of the total study area).")
     else:
         st.warning("⚠️ NDVI image file not found in the project directory.")
 
 with tab_salinity:
     salinity_img = find_and_load_image('salinity')
-
     if salinity_img is not None:
-        st.image(
-            salinity_img,
-            caption='Figure 2: Soil Salinity Mapping (NDSI) - Direct driver of plant growth limitation and yield loss.',
-            use_container_width=True
-        )
+        img_col1, img_col2, img_col3 = st.columns([1, 3, 1])
+        with img_col2:
+            st.image(
+                salinity_img,
+                caption='Figure 2: Soil Salinity Mapping (NDSI) - Direct driver of plant growth limitation and yield loss.',
+                use_container_width=True
+            )
         st.warning("📉 **NDSI Root Cause Key Insight:** High & Severe Salinity areas (Zone 3 + Zone 4) reach **341 feddans** (~54% of the total area).")
     else:
         st.warning("⚠️ Salinity map image file not found in the project directory.")
