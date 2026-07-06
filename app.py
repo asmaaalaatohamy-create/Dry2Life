@@ -4,6 +4,7 @@ import plotly.express as px
 import numpy as np
 from datetime import timedelta
 from PIL import Image
+import os
 import warnings
 warnings.filterwarnings('ignore')
 
@@ -750,29 +751,54 @@ tab_ndvi, tab_salinity = st.tabs([
     "🧂 Soil Salinity Map (NDSI)"
 ])
 
+
+def find_and_load_image(keyword):
+    """
+    دالة ذكية تبحث في المجلد الرئيسي ومجلد screenshots عن أي صورة
+    يحتوي اسمها على الكلمة المفتاحية (مثل ndvi أو salinity)، بغض النظر
+    عن حالة الأحرف، لتفادي مشاكل اختلاف تسمية الملفات المرفوعة.
+    """
+    keyword_lower = keyword.lower()
+    search_dirs = ['.', 'screenshots']
+
+    for folder in search_dirs:
+        if os.path.exists(folder):
+            # sorted() يضمن نفس النتيجة كل مرة لو فيه أكتر من ملف مطابق
+            for file in sorted(os.listdir(folder)):
+                if keyword_lower in file.lower() and file.lower().endswith(('.png', '.jpg', '.jpeg')):
+                    full_path = os.path.join(folder, file)
+                    try:
+                        return Image.open(full_path)
+                    except Exception:
+                        pass
+    return None
+
+
 with tab_ndvi:
-    try:
-        ndvi_img = Image.open('screenshots/NDVI_Project.png')
+    ndvi_img = find_and_load_image('ndvi')
+
+    if ndvi_img is not None:
         st.image(
             ndvi_img,
             caption='Figure 1: Vegetation Cover (NDVI) Mapping - Concentrated stress observed in high salinity zones.',
             use_container_width=True
         )
         st.info("📊 **NDVI Impact Key Insight:** Affected + Low + Sparse vegetation covers around **244.2 feddans** (~50% of the total study area).")
-    except Exception:
-        st.warning("⚠️ NDVI image not found. Please ensure 'screenshots/NDVI_Project.png' exists.")
+    else:
+        st.warning("⚠️ NDVI image file not found in the project directory.")
 
 with tab_salinity:
-    try:
-        salinity_img = Image.open('screenshots/Salinity_Final.png')
+    salinity_img = find_and_load_image('salinity')
+
+    if salinity_img is not None:
         st.image(
             salinity_img,
             caption='Figure 2: Soil Salinity Mapping (NDSI) - Direct driver of plant growth limitation and yield loss.',
             use_container_width=True
         )
         st.warning("📉 **NDSI Root Cause Key Insight:** High & Severe Salinity areas (Zone 3 + Zone 4) reach **341 feddans** (~54% of the total area).")
-    except Exception:
-        st.warning("⚠️ Salinity map image not found. Please ensure 'screenshots/Salinity_Final.png' exists.")
+    else:
+        st.warning("⚠️ Salinity map image file not found in the project directory.")
 
 st.markdown("---")
 st.success("✅ Decision Engine Running Efficiently - All Recommendations Based on Egyptian Research")
