@@ -346,7 +346,7 @@ with col2:
     yields_with = [estimate_yield(s, True) for s in salinity_range]
     yields_without = [estimate_yield(s, False) for s in salinity_range]
 
-    fig_yield = px.line(title="Wheat Yield Estimation Under Salinity Stress")
+    fig_yield = px.line(title="Maize Yield Estimation Under Salinity Stress")
     fig_yield.add_scatter(x=salinity_range, y=yields_without, name="Without PGPR", mode="lines")
     fig_yield.add_scatter(x=salinity_range, y=yields_with, name="With PGPR", mode="lines")
     fig_yield.update_layout(height=350, margin=dict(t=30, b=10, l=10, r=10), xaxis_title="Salinity (dS/m)", yaxis_title="Yield (ton/ha)")
@@ -599,7 +599,7 @@ try:
     st.dataframe(df_decisions, use_container_width=True, hide_index=True)
 
 except Exception:
-    # السلوك التراجعي الشامل الفوري لضمان عدم توقف الواجهة نهائياً
+    
     future_dates = [pd.Timestamp.now() + timedelta(days=i + 1) for i in range(FORECAST_DAYS)]
     predictions = np.full(FORECAST_DAYS, salinity)
     df_future = pd.DataFrame({
@@ -622,9 +622,8 @@ with st.expander("📚 Scientific References - Egyptian Research"):
     st.markdown("""
     | Researcher | Finding |
     |------------|---------|
-    | **El-Akhdar et al. (2025)** | 197% grain yield improvement using multi-strain PGPR |
-    | **Zaki et al. (2025)** | 70% salinity impact reduction + 115% root length increase |
-    | **Fouad et al. (2026)** | 92% chlorophyll retention at 15 dS/m salinity |
+    | **El-Akhdar et al. (2025)** | Compost-10 + PGPR (Azospirillum brasilense) increased maize grain yield by up to 197% (SC178, EC 6.3 dS/m) |
+    | **Zaki et al. (2025)** | AMF + salt-tolerant bacteria (Stutzerimonas stutzeri) improved maize root length by up to 35% and root dry weight by up to 74% |  
     """)
 
 # ============================================
@@ -643,7 +642,7 @@ def find_and_load_image(keyword):
             continue
         try:
             files = os.listdir(folder)
-            # خطوة ذكية: البحث أولاً عن ملف الاسكرين شوت الشامل إذا لم تتوفر الصور المنفصلة
+          
             for file in sorted(files):
                 if (keyword_lower in file.lower() or 'screenshot' in file.lower()) and file.lower().endswith(('.png', '.jpg', '.jpeg')):
                     return Image.open(os.path.join(folder, file))

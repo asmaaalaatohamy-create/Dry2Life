@@ -1,17 +1,12 @@
 # 📚 Scientific Research References
 
-The decision-making rules, PGPR bacterial dosages, and crop yield estimations used in the **DRY2LIFE** platform are strictly derived from and calibrated against validated Egyptian agricultural research papers.
+The decision rules and examples used in the **DRY2LIFE** platform are illustrative and inspired by published Egyptian agricultural research.
 
 ## 📑 Core References
 
 ### 1. El-Akhdar et al. (2025)
-*   **Key Finding:** Application of multi-strain Plant Growth-Promoting Rhizobacteria (PGPR) resulted in up to a **197% increase in grain yield** under salinity stress conditions.
-*   **Application in Platform:** Calibrates the optimized bio-remediation dosage recommendations for Moderate and High salinity zones.
+*   **Key Finding:** Combined application of compost (10 t/ha) and PGPR (*Azospirillum brasilense*) increased maize grain yield by up to **197%** (Single Cross 178, EC 6.3 dS/m) compared with the untreated control.
 
 ### 2. Zaki et al. (2025)
-*   **Key Finding:** Highlighted a **70% reduction in salinity impact** and a **115% increase in root length** when introducing specific halotolerant bacterial strains.
-*   **Application in Platform:** Validates the visual simulations of root growth and recovery curves in the interactive charts.
-
-### 3. Fouad et al. (2026)
-*   **Key Finding:** Documented a **92% chlorophyll retention rate** in wheat crops subjected to high salinity stress up to 15 dS/m when treated with specialized bio-agents.
-*   **Application in Platform:** Sets the baseline safety thresholds for the smart alert system. 
+*   **Key Finding:** AMF + salt-tolerant bacteria (*Stutzerimonas stutzeri* STB 89) improved maize root length by up to 35% and root dry weight by up to 74% under NaCl stress (Table 4).
+*   **Application in Platform:** Supports the visual simulations of root growth and recovery curves in the interactive charts.
